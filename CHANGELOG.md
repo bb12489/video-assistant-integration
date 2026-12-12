@@ -14,6 +14,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 Every release bumps `manifest.json`, gets an entry here, and is tagged on
 GitHub (`vX.Y.Z`) — the tag is what the HA Marketplace downloads.
 
+## [0.7.0] - 2026-12-12
+
+### Added
+- **Sidebar panel**: the Video Assistant web app inside Home Assistant, like
+  Music Assistant's panel. It opens on the new "Players" page (what each
+  player is playing now). Options: show or hide it, and a separate **Panel URL**
+  for when your browser reaches the server at a different address than Home
+  Assistant does. Home Assistant on https needs an https server address; the
+  panel says so instead of showing a blank frame. Written from HA core source;
+  **not yet tried in a real Home Assistant**.
+
 ## [0.6.0] - 2026-12-04
 
 ### Added

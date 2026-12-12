@@ -22,5 +22,23 @@
     "abort": {
       "already_configured": "That server is already configured."
     }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Sidebar panel",
+        "description": "Shows the Video Assistant web app in the Home Assistant sidebar.",
+        "data": {
+          "show_panel": "Show sidebar panel",
+          "panel_url": "Panel URL"
+        },
+        "data_description": {
+          "panel_url": "Only if your browser reaches the server at a different address than Home Assistant does (for example https://va.example.com). Leave empty to use the server URL. Must be https if Home Assistant is on https."
+        }
+      }
+    },
+    "error": {
+      "invalid_panel_url": "Must be an http(s) URL."
+    }
   }
 }

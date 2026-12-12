@@ -22,5 +22,20 @@
     "abort": {
       "already_configured": "Ese servidor ya está configurado."
     }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Panel lateral",
+        "description": "Muestra la web de Video Assistant en la barra lateral de Home Assistant.",
+        "data": {
+          "show_panel": "Mostrar el panel lateral",
+          "panel_url": "URL del panel"
+        }
+      }
+    },
+    "error": {
+      "invalid_panel_url": "Debe ser una URL http(s)."
+    }
   }
 }

@@ -19,6 +19,7 @@ from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from .client import VAClient, VAAuthError, VAError
 from .const import CONF_TOKEN, CONF_URL, DOMAIN
 from .coordinator import VACoordinator
+from .panel import async_register_panel, async_unregister_panel
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -48,8 +49,15 @@ async def async_setup_entry(hass: HomeAssistant, entry: VAConfigEntry) -> bool:
 
     entry.runtime_data = VAData(client=client, coordinator=coordinator)
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
+    await async_register_panel(hass, entry)
+    entry.async_on_unload(entry.add_update_listener(_options_updated))
     return True
 
 
+async def _options_updated(hass: HomeAssistant, entry: VAConfigEntry) -> None:
+    await async_register_panel(hass, entry)
+
+
 async def async_unload_entry(hass: HomeAssistant, entry: VAConfigEntry) -> bool:
+    async_unregister_panel(hass)
     return await hass.config_entries.async_unload_platforms(entry, PLATFORMS)

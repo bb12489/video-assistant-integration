@@ -6,11 +6,13 @@ import logging
 
 import voluptuous as vol
 
-from homeassistant.config_entries import ConfigFlow, ConfigFlowResult
+from homeassistant.config_entries import ConfigEntry, ConfigFlow, ConfigFlowResult, OptionsFlow
+from homeassistant.core import callback
 from homeassistant.helpers.aiohttp_client import async_create_clientsession
 
 from .client import VAClient, VAAuthError, VAError
-from .const import CONF_TOKEN, CONF_URL, DOMAIN
+from .const import CONF_PANEL_URL, CONF_SHOW_PANEL, CONF_TOKEN, CONF_URL, DOMAIN
+from .panelurl import panel_target
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -26,6 +28,11 @@ async def validate_connection(hass, url: str, token: str) -> None:
 
 class VAConfigFlow(ConfigFlow, domain=DOMAIN):
     VERSION = 1
+
+    @staticmethod
+    @callback
+    def async_get_options_flow(config_entry: ConfigEntry) -> "VAOptionsFlow":
+        return VAOptionsFlow()
 
     async def async_step_user(
         self, user_input: dict[str, str] | None = None
@@ -67,5 +74,29 @@ class VAConfigFlow(ConfigFlow, domain=DOMAIN):
                     ): str,
                 }
             ),
+            errors=errors or None,
+        )
+
+
+class VAOptionsFlow(OptionsFlow):
+    """Sidebar panel: show it or not, and the address the browser should use."""
+
+    async def async_step_init(self, user_input: dict | None = None) -> ConfigFlowResult:
+        errors: dict[str, str] = {}
+        if user_input is not None:
+            try:
+                panel_target(self.config_entry.data[CONF_URL],
+                             user_input.get(CONF_PANEL_URL, ""))
+            except ValueError:
+                errors[CONF_PANEL_URL] = "invalid_panel_url"
+            else:
+                return self.async_create_entry(data=user_input)
+        cur = user_input or self.config_entry.options
+        return self.async_show_form(
+            step_id="init",
+            data_schema=vol.Schema({
+                vol.Required(CONF_SHOW_PANEL, default=cur.get(CONF_SHOW_PANEL, True)): bool,
+                vol.Optional(CONF_PANEL_URL, default=cur.get(CONF_PANEL_URL, "")): str,
+            }),
             errors=errors or None,
         )
