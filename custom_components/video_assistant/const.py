@@ -10,3 +10,7 @@ POLL_SECONDS = 10
 
 # a cuántos resultados llega la búsqueda que consume Assist
 MAX_SEARCH_RESULTS = 15
+
+# options: show the sidebar panel, and the address the *browser* uses
+CONF_SHOW_PANEL = "show_panel"
+CONF_PANEL_URL = "panel_url"
